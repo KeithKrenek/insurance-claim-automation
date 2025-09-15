@@ -1,0 +1,8 @@
+{
+  "start_claim": [1908, 1247],
+  "select_provider": [1578, 914],
+  "browse_files": [1907, 1509],
+  "select_pets": [1895, 1580],
+  "pet_diagnosis": [1895, 1407],
+  "visit_reason": [1584, 1264]
+}

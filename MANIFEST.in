@@ -1,0 +1,13 @@
+include README.md
+include requirements.txt
+include LICENSE
+recursive-include config *.yaml.example *.json.example
+recursive-include config/templates *.png
+recursive-include data *.xlsx
+recursive-exclude data/invoices *
+recursive-exclude logs *
+global-exclude *.pyc
+global-exclude __pycache__
+global-exclude .DS_Store
+
+# ====================================

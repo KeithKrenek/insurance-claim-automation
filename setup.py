@@ -1,0 +1,37 @@
+from setuptools import setup, find_packages
+
+setup(
+    name="pet-insurance-automation",
+    version="1.0.0",
+    author="Portfolio Developer",
+    description="Automated pet insurance claim submission system for Embrace Pet Insurance",
+    long_description=open("README.md").read(),
+    long_description_content_type="text/markdown",
+    packages=find_packages(),
+    install_requires=[
+        "pandas>=2.0.0",
+        "openpyxl>=3.1.0",
+        "pyautogui>=0.9.54",
+        "opencv-python>=4.8.0",
+        "numpy>=1.24.0",
+        "pynput>=1.7.6",
+        "PyYAML>=6.0",
+        "requests>=2.31.0",
+        "beautifulsoup4>=4.12.0",
+        "pdf2image>=3.1.0",
+        "Pillow>=10.0.0",
+        "pytesseract>=0.3.10",
+        "streamlit>=1.28.0",
+        "tqdm>=4.66.0",
+    ],
+    python_requires=">=3.8",
+    classifiers=[
+        "Development Status :: 4 - Beta",
+        "Intended Audience :: End Users/Desktop",
+        "Programming Language :: Python :: 3",
+        "Programming Language :: Python :: 3.8",
+        "Programming Language :: Python :: 3.9",
+        "Programming Language :: Python :: 3.10",
+        "Programming Language :: Python :: 3.11",
+    ],
+)

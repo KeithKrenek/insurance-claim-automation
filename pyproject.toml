@@ -1,0 +1,104 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pet-insurance-automation"
+version = "1.0.0"
+description = "Automated pet insurance claim submission system for Embrace Pet Insurance"
+readme = "README.md"
+authors = [
+    {name = "Portfolio Developer", email = "dev@example.com"}
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "pandas>=2.0.0",
+    "openpyxl>=3.1.0",
+    "pyautogui>=0.9.54",
+    "opencv-python>=4.8.0",
+    "numpy>=1.24.0",
+    "pynput>=1.7.6",
+    "PyYAML>=6.0",
+    "requests>=2.31.0",
+    "beautifulsoup4>=4.12.0",
+    "pdf2image>=3.1.0",
+    "Pillow>=10.0.0",
+    "pytesseract>=0.3.10",
+    "streamlit>=1.28.0",
+    "tqdm>=4.66.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.scripts]
+pet-insurance-automation = "src.main:main"
+
+[project.urls]
+Homepage = "https://github.com/example/pet-insurance-automation"
+Documentation = "https://github.com/example/pet-insurance-automation#readme"
+Repository = "https://github.com/example/pet-insurance-automation.git"
+Issues = "https://github.com/example/pet-insurance-automation/issues"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "cv2.*",
+    "pyautogui.*",
+    "pynput.*",
+    "pdf2image.*",
+    "pytesseract.*",
+    "streamlit.*",
+]
+ignore_missing_imports = true

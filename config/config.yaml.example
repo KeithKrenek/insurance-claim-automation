@@ -1,0 +1,81 @@
+# Pet Insurance Automation Configuration
+# Copy this file to config.yaml and customize for your setup
+
+# File paths (use forward slashes on all platforms)
+paths:
+  data_file: "data/claims.xlsx"
+  sheet_name: "Claims"
+  templates_dir: "config/templates"
+  calibration_file: "config/calibration.json"
+  invoice_dir: "data/invoices"
+  log_dir: "logs"
+
+# Automation settings
+automation:
+  load_pause: 5.0          # Seconds to wait for page loads
+  input_interval: 0.05     # Seconds between keystrokes
+  click_pause: 1.0         # Seconds to pause after clicks
+  
+# Computer vision settings
+cv_settings:
+  default_threshold: 0.3   # Template matching threshold
+  fallback_threshold: 0.15 # Fallback threshold if primary fails
+  timeout: 10              # Seconds to wait for UI elements
+
+# Pet-specific diagnosis mappings
+pet_diagnoses:
+  "Sample Pet 1":
+    - "Constipation"
+    - "Diabetes"
+    - "Fractured tooth"
+    - "Infection"
+    - "Hyperthyroidism"
+    - "Joint pain"
+    - "Lymphoma"
+    - "Nausea"
+    - "Overweight"
+    - "Periodontal disease"
+    - "Vitamin B12"
+    - "Vomiting"
+    - "Weight loss"
+    - "Wellness"
+  
+  "Sample Pet 2":
+    - "Abnormal behavior"
+    - "Bladder stone"
+    - "Decrease in appetite"
+    - "Diabetes"
+    - "Joint pain"
+    - "Lymphoma"
+    - "Stranguria"
+    - "Thickened intestinal mucosa"
+    - "Vomiting"
+    - "Wellness"
+
+# Embrace Pet Insurance settings
+embrace:
+  base_url: "https://my.embracepetinsurance.com/#/SubmitAClaim"
+  
+# Chewy order processing settings
+chewy:
+  selectors:
+    order_row: ".order-row"
+    order_date: ".order-date"
+    order_number: ".order-number"
+    invoice_link: "a.invoice-link"
+    product_title: ".product-title a"
+    product_url: ".product-title a"
+    total_price: ".order-total .price"
+  
+  # OCR regions for invoice processing (left, upper, right, lower)
+  ocr_regions:
+    date: [50, 50, 300, 100]
+    amount: [400, 50, 550, 100]
+    pet_name: [50, 150, 300, 200]
+    product_description: [50, 200, 550, 300]
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_logging: true
